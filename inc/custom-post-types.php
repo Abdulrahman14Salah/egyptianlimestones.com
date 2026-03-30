@@ -2,7 +2,7 @@
 /**
  * Custom Post Types and Taxonomies
  *
- * Registers to Product custom post type, to Product Category
+ * Registers the Product custom post type, the Product Category
  * hierarchical taxonomy, seeds five default categories, and flushes
  * rewrite rules on theme activation so product URLs resolve immediately.
  *
@@ -11,7 +11,7 @@
  */
 
 /**
- * Register to Product custom post type.
+ * Register the Product custom post type.
  *
  * Hooked to 'init'. Registers a publicly accessible post type with a
  * store icon at admin menu position 5. Supports block editor (Gutenberg)
@@ -56,10 +56,10 @@ function egyptian_limestones_register_product_cpt() {
 add_action( 'init', 'egyptian_limestones_register_product_cpt' );
 
 /**
- * Register to Product Category taxonomy.
+ * Register the Product Category taxonomy.
  *
- * Hooked to 'init'. Registers a hierarchical taxonomy attached to to
- * product post type. Displays an admin column and shows in nav menus.
+ * Hooked to 'init'. Registers a hierarchical taxonomy attached to the
+ * 'product' post type. Displays an admin column and shows in nav menus.
  * Archive URL: /product-category/[slug]/.
  *
  * @return void

@@ -1,0 +1,43 @@
+# Composer
+/vendor/
+composer.lock
+
+# Environment files
+.env
+.env.local
+.env.production
+
+# Logs
+*.log
+debug.log
+error_log
+
+# Cache
+*.cache
+wp-content/cache/
+wp-content/advanced-cache.php
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+
+# IDEs
+.vscode/
+.idea/
+*.sublime-*
+
+# Node.js (if used for build tools)
+node_modules/
+npm-debug.log*
+
+# WordPress specific
+wp-content/uploads/
+wp-content/backup-db*
+wp-content/upgrade/
+wp-content/backups/
+
+# MAMP specific
+/MAMP/logs/
+/MAMP/conf/

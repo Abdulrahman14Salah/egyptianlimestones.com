@@ -1,8 +1,11 @@
 # new-limestone Development Guidelines
 
-Auto-generated from all feature plans. Last updated: 2026-03-29
+Auto-generated from all feature plans. Last updated: 2026-03-30
 
 ## Active Technologies
+- WordPress options table (Theme Mods for 8 customizer settings); no direct database queries (003-theme-setup-config)
+- PHP 8.0+ / WordPress 6.0+ + WordPress core only — no plugins, no Composer packages (004-header-footer-templates)
+- WordPress options table (Theme Mods) read via `get_theme_mod()` — registered in Phase 2 (004-header-footer-templates)
 
 - PHP 8.0+ + WordPress 6.0+ (core only — no plugins, no Composer packages) (002-theme-foundation)
 
@@ -22,6 +25,8 @@ tests/
 PHP 8.0+: Follow standard conventions
 
 ## Recent Changes
+- 004-header-footer-templates: Added PHP 8.0+ / WordPress 6.0+ + WordPress core only — no plugins, no Composer packages
+- 003-theme-setup-config: Added PHP 8.0+ + WordPress 6.0+ (core only — no plugins, no Composer packages)
 
 - 002-theme-foundation: Added PHP 8.0+ + WordPress 6.0+ (core only — no plugins, no Composer packages)
 

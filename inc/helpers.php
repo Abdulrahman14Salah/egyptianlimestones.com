@@ -215,3 +215,42 @@ function egyptian_limestones_breadcrumbs() {
 
 	echo '<script type="application/ld+json">' . wp_json_encode( $json_ld ) . '</script>' . "\n";
 }
+
+/**
+ * Outputs LocalBusiness schema markup for the homepage in the document head.
+ *
+ * @return void
+ */
+function egyptian_limestones_output_local_business_schema() {
+	if ( ! is_front_page() ) {
+		return;
+	}
+
+	$contact_address = get_theme_mod( 'contact_address', '' );
+	$contact_phone   = get_theme_mod( 'contact_phone', '' );
+	$contact_email   = get_theme_mod( 'contact_email', '' );
+
+	$schema = array(
+		'@context' => 'https://schema.org',
+		'@type'    => 'LocalBusiness',
+		'name'     => 'Egyptian Limestones',
+	);
+
+	if ( ! empty( $contact_email ) ) {
+		$schema['email'] = $contact_email;
+	}
+
+	if ( ! empty( $contact_phone ) ) {
+		$schema['telephone'] = $contact_phone;
+	}
+
+	if ( ! empty( $contact_address ) ) {
+		$schema['address'] = array(
+			'@type'         => 'PostalAddress',
+			'streetAddress' => $contact_address,
+		);
+	}
+
+	echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_PRETTY_PRINT ) . '</script>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+}
+add_action( 'wp_head', 'egyptian_limestones_output_local_business_schema' );

@@ -101,6 +101,26 @@ function egyptian_limestones_customize_register( $wp_customize ) {
 		)
 	);
 
+	// Hero Background Image.
+	$wp_customize->add_setting(
+		'hero_background_image',
+		array(
+			'default'           => '',
+			'transport'         => 'refresh',
+			'sanitize_callback' => 'esc_url_raw',
+		)
+	);
+	$wp_customize->add_control(
+		new WP_Customize_Image_Control(
+			$wp_customize,
+			'hero_background_image',
+			array(
+				'label'   => __( 'Hero Background Image', 'egyptian-limestones' ),
+				'section' => 'egyptian_limestones_options',
+			)
+		)
+	);
+
 	// --- Contact Settings ---
 
 	// Contact Phone.
@@ -125,7 +145,7 @@ function egyptian_limestones_customize_register( $wp_customize ) {
 	$wp_customize->add_setting(
 		'contact_email',
 		array(
-			'default'           => 'info@egyptianlimestones.com',
+			'default'           => '',
 			'transport'         => 'refresh',
 			'sanitize_callback' => 'sanitize_email',
 		)

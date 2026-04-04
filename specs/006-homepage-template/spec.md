@@ -13,6 +13,12 @@
 - Q: How should the 6 products be ordered in the homepage grid? → A: Date published, newest first (default WordPress order).
 - Q: What is the security posture of the contact preview mini form? → A: Fully inert — no `action`/`method` attributes, all fields `disabled`.
 
+### Session 2026-04-03 (Pass 3)
+
+- Q: Where should LocalBusiness JSON-LD be emitted for homepage contact data? → A: Via `wp_head` hook (theme helper) instead of inline template output.
+- Q: Should JSON-LD use `JSON_UNESCAPED_SLASHES`? → A: No. Use `wp_json_encode( ..., JSON_PRETTY_PRINT )` to avoid `</script>` breakout risks.
+- Q: Should `contact_email` render by default on fresh installs? → A: No. Default is empty string, and contact email renders only when set by admin.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - First-time Visitor Discovers the Business (Priority: P1)

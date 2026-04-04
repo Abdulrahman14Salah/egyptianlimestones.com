@@ -5,7 +5,7 @@
 
 ## Summary
 
-Create the homepage template (`front-page.php`) and all six section template parts (hero, about, products, why-choose-us, cta, contact-preview) for the Egyptian Limestones WordPress theme. The hero section requires a new customizer image upload control (`hero_background_image`) added to the existing `inc/customizer.php`. All other customizer settings are already registered. Product data is read via `WP_Query` (CPT `product`, newest-first, limit 6). The contact preview mini form is fully inert HTML. No CSS or JS implementation is in scope — structural markup only.
+Create the homepage template (`front-page.php`) and all six section template parts (hero, about, products, why-choose-us, cta, contact-preview) for the Egyptian Limestones WordPress theme. The hero section requires a new customizer image upload control (`hero_background_image`) added to the existing `inc/customizer.php`. Product data is read via `WP_Query` (CPT `product`, newest-first, limit 6). The contact preview mini form is fully inert HTML. LocalBusiness JSON-LD is emitted from a theme helper via `wp_head` on the front page (not inline in template parts). No CSS or JS implementation is in scope — structural markup only.
 
 ## Technical Context
 
@@ -17,7 +17,7 @@ Create the homepage template (`front-page.php`) and all six section template par
 **Project Type**: WordPress theme (template files + PHP partials)
 **Performance Goals**: Standard WordPress page render; no additional caching in scope for this phase
 **Constraints**: WordPress Coding Standards; escape all outputs; `get_template_part()` for all partials; no direct DB queries; no plugins
-**Scale/Scope**: Single homepage template, 6 section partials, 1 customizer control addition
+**Scale/Scope**: Single homepage template, 6 section partials, 1 customizer control addition, 1 helper hook for LocalBusiness schema
 
 ## Constitution Check
 
@@ -55,7 +55,8 @@ specs/006-homepage-template/
 
 ```text
 inc/
-└── customizer.php           # ADD: hero_background_image image upload control
+├── customizer.php           # ADD: hero_background_image control; keep contact_email default empty
+└── helpers.php              # ADD: wp_head hook to output LocalBusiness JSON-LD on front page only
 
 assets/
 └── images/
@@ -70,10 +71,14 @@ template-parts/
     ├── products.php         # CREATE: products grid (WP_Query, 6 newest)
     ├── why-choose-us.php    # CREATE: 6-card features grid
     ├── cta.php              # CREATE: CTA banner section
-    └── contact-preview.php  # CREATE: contact info + inert mini form + schema.org
+    └── contact-preview.php  # CREATE: contact info + inert mini form
+
+template-parts/
+└── components/
+    └── product-card.php     # CREATE: product card component used by products grid
 ```
 
-**Structure Decision**: WordPress single-theme layout. All new files are either in `template-parts/sections/` (already created in Phase 1) or root-level template files (`front-page.php`). One existing file is modified (`inc/customizer.php`). No new directories needed.
+**Structure Decision**: WordPress single-theme layout. Section markup lives in `template-parts/sections/`, reusable card markup lives in `template-parts/components/`, and schema output is centralized in `inc/helpers.php` via `wp_head` for safer head-level structured data emission. Existing files modified include `inc/customizer.php` and `inc/helpers.php`.
 
 ## Complexity Tracking
 

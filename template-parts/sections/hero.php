@@ -25,12 +25,28 @@ if ( empty( $hero_cta_url ) ) {
 		<h1 class="hero__title"><?php echo esc_html( $hero_title ); ?></h1>
 		<p class="hero__subtitle"><?php echo esc_html( $hero_subtitle ); ?></p>
 		<div class="hero__ctas">
-			<a href="<?php echo esc_url( $hero_cta_url ); ?>" class="button button--primary">
-				<?php echo esc_html( $hero_cta_text ); ?>
-			</a>
-			<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="button button--secondary">
-				<?php esc_html_e( 'Contact Us', 'egyptian-limestones' ); ?>
-			</a>
+			<?php
+			get_template_part(
+				'template-parts/components/button',
+				null,
+				array(
+					'text'  => $hero_cta_text,
+					'url'   => $hero_cta_url,
+					'style' => 'primary',
+					'size'  => 'md',
+				)
+			);
+			get_template_part(
+				'template-parts/components/button',
+				null,
+				array(
+					'text'  => __( 'Contact Us', 'egyptian-limestones' ),
+					'url'   => home_url( '/contact/' ),
+					'style' => 'secondary',
+					'size'  => 'md',
+				)
+			);
+			?>
 		</div>
 	</div>
 	<div class="hero__scroll-indicator" aria-hidden="true">

@@ -33,17 +33,30 @@ $features = array(
 );
 ?>
 <section id="why-choose-us" class="section-features" aria-label="<?php esc_attr_e( 'Why Choose Us', 'egyptian-limestones' ); ?>">
-	<div class="section-features__header">
-		<p class="eyebrow"><?php esc_html_e( 'Why Choose Us', 'egyptian-limestones' ); ?></p>
-		<h2 class="section-features__title"><?php esc_html_e( 'The Egyptian Limestones Difference', 'egyptian-limestones' ); ?></h2>
-	</div>
+	<?php
+	get_template_part(
+		'template-parts/components/section-header',
+		null,
+		array(
+			'eyebrow'   => __( 'Why Choose Us', 'egyptian-limestones' ),
+			'title'     => __( 'The Egyptian Limestones Difference', 'egyptian-limestones' ),
+			'alignment' => 'center',
+		)
+	);
+	?>
 	<div class="features__grid">
 		<?php foreach ( $features as $feature ) : ?>
-			<div class="features__card">
-				<div class="features__icon" aria-hidden="true"></div>
-				<h3 class="features__card-title"><?php echo esc_html( $feature['title'] ); ?></h3>
-				<p class="features__card-body"><?php echo esc_html( $feature['description'] ); ?></p>
-			</div>
+			<?php
+			get_template_part(
+				'template-parts/components/feature-card',
+				null,
+				array(
+					'icon'        => '',
+					'title'       => $feature['title'],
+					'description' => $feature['description'],
+				)
+			);
+			?>
 		<?php endforeach; ?>
 	</div>
 </section>

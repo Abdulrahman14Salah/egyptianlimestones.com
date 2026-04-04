@@ -9,8 +9,17 @@
 	<div class="cta__content">
 		<h2 class="cta__title"><?php esc_html_e( 'Ready to Transform Your Project?', 'egyptian-limestones' ); ?></h2>
 		<p class="cta__subtitle"><?php esc_html_e( 'Get in touch with our experts for a free consultation.', 'egyptian-limestones' ); ?></p>
-		<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="button button--primary">
-			<?php esc_html_e( 'Request a Quote', 'egyptian-limestones' ); ?>
-		</a>
+		<?php
+		get_template_part(
+			'template-parts/components/button',
+			null,
+			array(
+				'text'  => __( 'Request a Quote', 'egyptian-limestones' ),
+				'url'   => home_url( '/contact/' ),
+				'style' => 'primary',
+				'size'  => 'md',
+			)
+		);
+		?>
 	</div>
 </section>

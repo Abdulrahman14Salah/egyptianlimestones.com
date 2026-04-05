@@ -141,16 +141,44 @@ function egyptian_limestones_breadcrumbs() {
 			'url'        => null,
 			'is_current' => true,
 		);
+	} elseif ( is_post_type_archive( 'product' ) ) {
+		$items[] = array( 'label' => $home_text, 'url' => $home_url, 'is_current' => false );
+		$items[] = array( 'label' => __( 'Our Products', 'egyptian-limestones' ), 'url' => null, 'is_current' => true );
+	} elseif ( is_tax( 'product_category' ) ) {
+		$items[] = array( 'label' => $home_text, 'url' => $home_url, 'is_current' => false );
+		$items[] = array(
+			'label'      => __( 'Our Products', 'egyptian-limestones' ),
+			'url'        => get_post_type_archive_link( 'product' ),
+			'is_current' => false,
+		);
+		$items[] = array( 'label' => single_term_title( '', false ), 'url' => null, 'is_current' => true );
 	} elseif ( is_single() ) {
 		$items[] = array( 'label' => $home_text, 'url' => $home_url, 'is_current' => false );
-		$categories = get_the_category();
-		if ( $categories ) {
-			$cat     = $categories[0];
-			$items[] = array(
-				'label'      => $cat->name,
-				'url'        => get_category_link( $cat->term_id ),
+		if ( 'product' === get_post_type() ) {
+			$product_terms = get_the_terms( get_the_ID(), 'product_category' );
+			$items[]       = array(
+				'label'      => __( 'Our Products', 'egyptian-limestones' ),
+				'url'        => get_post_type_archive_link( 'product' ),
 				'is_current' => false,
 			);
+			if ( $product_terms && ! is_wp_error( $product_terms ) ) {
+				$term      = $product_terms[0];
+				$items[] = array(
+					'label'      => $term->name,
+					'url'        => get_term_link( $term ),
+					'is_current' => false,
+				);
+			}
+		} else {
+			$categories = get_the_category();
+			if ( $categories ) {
+				$cat     = $categories[0];
+				$items[] = array(
+					'label'      => $cat->name,
+					'url'        => get_category_link( $cat->term_id ),
+					'is_current' => false,
+				);
+			}
 		}
 		$items[] = array( 'label' => get_the_title(), 'url' => null, 'is_current' => true );
 	} elseif ( is_page() ) {

@@ -41,3 +41,7 @@ if ( file_exists( EGYPTIAN_LIMESTONES_DIR . '/inc/helpers.php' ) ) {
 if ( file_exists( EGYPTIAN_LIMESTONES_DIR . '/inc/customizer.php' ) ) {
 	require_once EGYPTIAN_LIMESTONES_DIR . '/inc/customizer.php';
 }
+
+if ( file_exists( EGYPTIAN_LIMESTONES_DIR . '/inc/widgets.php' ) ) {
+	require_once EGYPTIAN_LIMESTONES_DIR . '/inc/widgets.php';
+}
